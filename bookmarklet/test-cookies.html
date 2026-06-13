@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Test - x2projects</title>
+    <style>
+        body { font-family: monospace; padding: 2rem; background: #1a1a1a; color: #e0e0e0; }
+        .pass { color: #4caf50; }
+        .fail { color: #f44336; }
+        button { padding: 1rem; font-size: 1rem; margin: 0.5rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>x2projects Cookie Test</h1>
+    <p>Open this page <strong>in Firefox Android</strong> while logged into x.com</p>
+    <button onclick="testCookies()">Test Cookie Access</button>
+    <pre id="output">Click button to test...</pre>
+    <script>
+        function getCookie(name) {
+            const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            return match ? match[2] : null;
+        }
+        function testCookies() {
+            const auth = getCookie('auth_token');
+            const cf = getCookie('cf_clearance');
+            const out = document.getElementById('output');
+            if (auth) {
+                out.innerHTML = '<span class="pass">✓ auth_token found</span>\nLength: ' + auth.length + '\nFirst 10 chars: ' + auth.substring(0, 10) + '...';
+            } else {
+                out.innerHTML = '<span class="fail">✗ auth_token NOT found</span>\n\nMake sure you are logged into x.com in this tab.';
+            }
+            if (cf) {
+                out.innerHTML += '\n<span class="pass">✓ cf_clearance found</span>\nLength: ' + cf.length;
+            } else {
+                out.innerHTML += '\n<span class="fail">✗ cf_clearance NOT found</span>';
+            }
+        }
+    </script>
+</body>
+</html>

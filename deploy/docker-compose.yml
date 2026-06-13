@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  webhook:
+    build: ./webhook
+    ports:
+      - "8000:8000"
+    environment:
+      - X_AUTH_TOKEN=${X_AUTH_TOKEN}
+      - X_CF_CLEARANCE=${X_CF_CLEARANCE}
+      - HUGO_CONTENT_PATH=/hugo-content
+      - LOG_LEVEL=INFO
+    volumes:
+      - ../hugo-site/content:/hugo-content
+    restart: unless-stopped

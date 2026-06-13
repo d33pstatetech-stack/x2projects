@@ -1,0 +1,8 @@
+baseURL = 'https://yourusername.github.io/'
+languageCode = 'en-us'
+title = 'x2projects'
+theme = 'minimal'
+
+[params]
+description = 'Projects discovered from X.com posts'
+author = 'yourusername'

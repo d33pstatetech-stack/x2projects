@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ .Title }} - x2projects</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1><a href="/">x2projects</a></h1>
+        <p>Projects from X.com</p>
+    </header>
+    <main>
+        <article>
+            <h2>{{ .Title }}</h2>
+            <div class="meta">
+                <span>Language: {{ .Params.language }}</span>
+                <span>Topics: {{ delimit .Params.topics ", " }}</span>
+            </div>
+            <div class="content">
+                {{ .Content }}
+            </div>
+            <a href="{{ .Params.repo_url }}" class="btn" target="_blank">View Repository</a>
+        </article>
+    </main>
+    <footer>
+        <p><a href="/">← Back to all projects</a></p>
+    </footer>
+</body>
+</html>
